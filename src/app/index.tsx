@@ -1,63 +1,105 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import {
+  Button,
+  Image,
+  StyleSheet,
+  Text,
+  View
+} from 'react-native';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+type RootStackParamList = {
+  Inicio: undefined;
+  Detalhes: undefined;
+  Sobre: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+function Inicio({ navigation }: any) {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>
+        Bem-vindo ao cinermarks!
+      </Text>
+
+      <Button
+        title="Ver detalhes"
+        onPress={() => navigation.navigate('Detalhes')}
+      />
+
+      <Button
+        title="Sobre o aplicativo"
+        onPress={() => navigation.navigate('Sobre')}
+      />
+    </View>
   );
 }
 
-export default function HomeScreen() {
+function Detalhes() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Indiana Jones</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Image
+        source={{
+          uri: 'https://wp.ufpel.edu.br/empauta/files/2023/07/Imagem1-1.jpg'
+        }}
+        style={styles.imagem}
+      />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Text style={styles.texto}>
+       indiana jones é um filme de aventura e ação dirigido por Steven Spielberg, lançado em 1981. O filme segue as aventuras do arqueólogo e aventureiro Indiana Jones, interpretado por Harrison Ford, enquanto ele busca artefatos históricos e enfrenta vilões em uma série de emocionantes aventuras ao redor do mundo.
+      </Text>
+    </View>
+  );
+}
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+function Sobre() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.titulo}>
+        Sobre o cinemarks
+      </Text>
+
+      <Text style={styles.texto}>
+        Data da versão: 03/12/2026
+      </Text>
+
+      <Text style={styles.texto}>
+        Versão: 1
+      </Text>
+
+      <Text style={styles.texto}>
+        por santarem e chat gepetelson
+      </Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Inicio"
+          component={Inicio}
+          options={{ title: 'Início' }}
+        />
+
+        <Stack.Screen
+          name="Detalhes"
+          component={Detalhes}
+        />
+
+        <Stack.Screen
+          name="Sobre"
+          component={Sobre}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -65,34 +107,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    padding: 20,
+    backgroundColor: '#f2f2f2',
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
+
+  titulo: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    marginBottom: 20,
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+
+  texto: {
+    fontSize: 17,
+    textAlign: 'center',
+    marginTop: 15,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  imagem: {
+    width: 220,
+    height: 320,
+    resizeMode: 'cover',
+    borderRadius: 10,
   },
 });
