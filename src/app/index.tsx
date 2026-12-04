@@ -1,39 +1,20 @@
 
 import {
-  Button,
   Image,
   StyleSheet,
   Text,
   View
 } from 'react-native';
 
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-type RootStackParamList = {
-  Inicio: undefined;
-  Detalhes: undefined;
-  Sobre: undefined;
-};
-
-const Stack = createNativeStackNavigator<RootStackParamList>();
-
-function Inicio({ navigation }: any) {
+function Inicio() {
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>
         Bem-vindo ao cinermarks!
       </Text>
-
-      <Button
-        title="Ver detalhes"
-        onPress={() => navigation.navigate('Detalhes')}
-      />
-
-      <Button
-        title="Sobre o aplicativo"
-        onPress={() => navigation.navigate('Sobre')}
-      />
     </View>
   );
 }
@@ -51,7 +32,13 @@ function Detalhes() {
       />
 
       <Text style={styles.texto}>
-       indiana jones é um filme de aventura e ação dirigido por Steven Spielberg, lançado em 1981. O filme segue as aventuras do arqueólogo e aventureiro Indiana Jones, interpretado por Harrison Ford, enquanto ele busca artefatos históricos e enfrenta vilões em uma série de emocionantes aventuras ao redor do mundo.
+        Indiana Jones é um filme de aventura e ação
+        dirigido por Steven Spielberg, lançado em 1981.
+        O filme segue as aventuras do arqueólogo e
+        aventureiro Indiana Jones, interpretado por
+        Harrison Ford, enquanto ele busca artefatos
+        históricos e enfrenta vilões em aventuras
+        ao redor do mundo.
       </Text>
     </View>
   );
@@ -73,32 +60,33 @@ function Sobre() {
       </Text>
 
       <Text style={styles.texto}>
-        por santarem e chat gepetelson
+        Por Santarem e Chat Gepetelson
       </Text>
     </View>
   );
 }
 
+const Tab = createBottomTabNavigator();
+
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen
-          name="Inicio"
+      <Tab.Navigator>
+        <Tab.Screen
+          name="Início"
           component={Inicio}
-          options={{ title: 'Início' }}
         />
 
-        <Stack.Screen
+        <Tab.Screen
           name="Detalhes"
           component={Detalhes}
         />
 
-        <Stack.Screen
+        <Tab.Screen
           name="Sobre"
           component={Sobre}
         />
-      </Stack.Navigator>
+      </Tab.Navigator>
     </NavigationContainer>
   );
 }
